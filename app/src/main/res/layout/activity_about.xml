@@ -14,7 +14,7 @@
         android:orientation="vertical"
         android:padding="18dp">
 
-        <!-- Profile card: round photo, name -->
+        <!-- Profile -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -54,7 +54,7 @@
                 android:id="@+id/textViewRole"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Student · App Developer"
+                android:text="Student · UiTM"
                 android:textColor="@color/grey"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -246,11 +246,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Estimate your monthly electricity bill using the block tariff rates, apply your rebate, and keep a record of every month on your phone. Works offline."
+                android:text="WattEver helps you estimate your monthly electricity bill in just a few taps. Enter your units, choose your rebate and save your bills to check them anytime."
                 android:textColor="@color/black"
                 android:textSize="14sp" />
 
-            <!-- Website row (tap to open) -->
+            <!-- Website -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -273,7 +273,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="App website (tap to open)"
+                        android:text="View on GitHub"
                         android:textColor="@color/grey"
                         android:textSize="12sp" />
 
@@ -281,7 +281,7 @@
                         android:id="@+id/textViewWebsite"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="https://github.com/YOUR-USERNAME/ElectricityBillEstimator"
+                        android:text="https://github.com/aleeyaruslan/ElectricityBillEstimator"
                         android:textColor="@color/blue"
                         android:textSize="13sp"
                         android:textStyle="bold" />

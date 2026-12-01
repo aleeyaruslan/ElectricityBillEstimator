@@ -8,7 +8,7 @@
     android:orientation="vertical"
     tools:context=".HistoryActivity">
 
-    <!-- Helpful notice -->
+    <!-- notice -->
     <TextView
         android:id="@+id/textViewInstruction"
         android:layout_width="match_parent"

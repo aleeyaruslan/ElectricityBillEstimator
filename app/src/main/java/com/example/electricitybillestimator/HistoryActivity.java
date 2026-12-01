@@ -48,7 +48,7 @@ public class HistoryActivity extends AppCompatActivity {
         RefreshList();
     }
 
-    // Retrieve data from SQLite and show month + final cost in the List View
+    // Retrieve data from database and show in list
     public void RefreshList() {
         SQLiteDatabase db = dbcenter.getReadableDatabase();
         cursor = db.rawQuery("SELECT * FROM bill ORDER BY month_no", null);
@@ -67,7 +67,7 @@ public class HistoryActivity extends AppCompatActivity {
         cursor.close();
 
         if (billId.length == 0) {
-            Toast.makeText(getApplicationContext(), "No saved bills yet", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), "No saved bills yet. Calculate a bill and tap SAVE.", Toast.LENGTH_SHORT).show();
         }
 
         listView = findViewById(R.id.listView_id);
@@ -80,7 +80,7 @@ public class HistoryActivity extends AppCompatActivity {
                 final String selection = billId[position];
                 final CharSequence[] dialogitem = {"View Bill", "Update Bill", "Delete Bill"};
                 AlertDialog.Builder builder = new AlertDialog.Builder(HistoryActivity.this);
-                builder.setTitle("Selection");
+                builder.setTitle(month[position]);
                 builder.setItems(dialogitem, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int item) {
                         switch (item) {
@@ -95,10 +95,20 @@ public class HistoryActivity extends AppCompatActivity {
                                 startActivity(in);
                                 break;
                             case 2:
-                                SQLiteDatabase db = dbcenter.getWritableDatabase();
-                                db.execSQL("DELETE FROM bill WHERE id = '" + selection + "'");
-                                Toast.makeText(getApplicationContext(), "Data Successfully Removed", Toast.LENGTH_SHORT).show();
-                                RefreshList();
+                                // Confirm before delete so the user does not delete by mistake
+                                AlertDialog.Builder confirm = new AlertDialog.Builder(HistoryActivity.this);
+                                confirm.setTitle("Delete bill?");
+                                confirm.setMessage("This bill will be deleted permanently.");
+                                confirm.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+                                    public void onClick(DialogInterface dialogInterface, int which) {
+                                        SQLiteDatabase db = dbcenter.getWritableDatabase();
+                                        db.execSQL("DELETE FROM bill WHERE id = '" + selection + "'");
+                                        Toast.makeText(getApplicationContext(), "Bill deleted", Toast.LENGTH_SHORT).show();
+                                        RefreshList();
+                                    }
+                                });
+                                confirm.setNegativeButton("Cancel", null);
+                                confirm.create().show();
                                 break;
                         }
                     }

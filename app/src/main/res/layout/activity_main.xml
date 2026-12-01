@@ -14,7 +14,7 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- How to use (helpful notice) -->
+        <!-- How to use -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -136,7 +136,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- RESULT section (output on the same page) -->
+        <!-- RESULT section -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -185,7 +185,7 @@
                 app:cornerRadius="12dp" />
         </LinearLayout>
 
-        <!-- Saved bills button (same width as SAVE; About is the (i) in the title bar) -->
+        <!-- Saved bills button -->
         <Button
             android:id="@+id/buttonHistory"
             android:layout_width="match_parent"

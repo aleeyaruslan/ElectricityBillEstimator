@@ -55,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
         buttonClear = findViewById(R.id.buttonClear);
         buttonHistory = findViewById(R.id.buttonHistory);
 
-        // Month list (January - December) using ArrayAdapter
+        // Month list
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
                 R.array.months, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -113,7 +113,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // Show the round (i) About icon in the title bar
+    // About icon in the title bar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
@@ -131,7 +131,7 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    // Check input, calculate and display the result on the same page
+    // Check input, calculate and display result
     public boolean calculateBill() {
         if (spinnerMonth.getSelectedItemPosition() == 0) {
             Toast.makeText(getApplicationContext(), "Please select a month", Toast.LENGTH_SHORT).show();
@@ -180,6 +180,6 @@ public class MainActivity extends AppCompatActivity {
                 total + "','" +
                 rebate + "','" +
                 finalCost + "')");
-        Toast.makeText(getApplicationContext(), "Data Successfully Added", Toast.LENGTH_SHORT).show();
+        Toast.makeText(getApplicationContext(), "Bill saved", Toast.LENGTH_SHORT).show();
     }
 }

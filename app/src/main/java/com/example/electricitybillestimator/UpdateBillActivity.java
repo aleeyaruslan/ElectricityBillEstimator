@@ -55,7 +55,7 @@ public class UpdateBillActivity extends AppCompatActivity {
         buttonUpdate = findViewById(R.id.buttonUpdate);
         buttonBack = findViewById(R.id.buttonBack);
 
-        // Month list (same as MainActivity)
+        // Month list
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
                 R.array.months, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -125,7 +125,7 @@ public class UpdateBillActivity extends AppCompatActivity {
                         "rebate='" + rebate + "', " +
                         "final_cost='" + finalCost + "' " +
                         "WHERE id='" + billId + "'");
-                Toast.makeText(getApplicationContext(), "Data Successfully Updated", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), "Bill updated", Toast.LENGTH_SHORT).show();
                 HistoryActivity.ha.RefreshList();
                 finish();
             }
